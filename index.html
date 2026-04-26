@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Noto+Sans+Myanmar&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fff0f6 0%, #ffe4f0 40%, #ffd6e8 100%);
+    overflow-x: hidden;
+    font-family: 'Dancing Script', cursive;
+    position: relative;
+  }
+
+  .floating-flowers {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .flower {
+    position: absolute;
+    opacity: 0.18;
+    animation: floatUp linear infinite;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(110vh) rotate(0deg) scale(1); opacity: 0; }
+    10% { opacity: 0.18; }
+    90% { opacity: 0.15; }
+    100% { transform: translateY(-20vh) rotate(360deg) scale(1.1); opacity: 0; }
+  }
+
+  @keyframes sway {
+    0%, 100% { transform: translateX(0) rotate(0deg); }
+    50% { transform: translateX(30px) rotate(20deg); }
+  }
+
+  .content {
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px 60px;
+  }
+
+  .badge {
+    background: linear-gradient(135deg, #e75480, #c0306a);
+    color: white;
+    font-size: 14px;
+    font-family: Georgia, serif;
+    letter-spacing: 3px;
+    padding: 8px 24px;
+    border-radius: 30px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+
+  .title {
+    font-size: 52px;
+    color: #c0306a;
+    text-align: center;
+    line-height: 1.2;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 8px rgba(192,48,106,0.15);
+  }
+
+  .subtitle {
+    font-size: 22px;
+    color: #d4608a;
+    text-align: center;
+    margin-bottom: 40px;
+    font-style: italic;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(10px);
+    border-radius: 28px;
+    padding: 40px;
+    max-width: 640px;
+    width: 100%;
+    border: 1.5px solid rgba(231,84,128,0.2);
+    box-shadow: 0 8px 40px rgba(192,48,106,0.10);
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 180px; height: 180px;
+    background: radial-gradient(circle, rgba(255,182,193,0.4) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .card-lang {
+    font-size: 11px;
+    font-family: Georgia, serif;
+    letter-spacing: 2px;
+    color: #e75480;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-lang::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(231,84,128,0.4), transparent);
+  }
+
+  .message {
+    font-size: 20px;
+    color: #8b2252;
+    line-height: 1.8;
+    font-style: italic;
+  }
+
+  .message-burmese {
+    font-family: 'Noto Sans Myanmar', 'Pyidaungsu', Arial Unicode MS, sans-serif;
+    font-size: 18px;
+    font-style: normal;
+    color: #8b2252;
+    line-height: 2;
+  }
+
+  .highlight {
+    color: #c0306a;
+    font-weight: 700;
+  }
+
+  .names {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    font-size: 32px;
+    color: #c0306a;
+    margin-bottom: 40px;
+  }
+
+  .heart-divider {
+    font-size: 28px;
+    animation: heartbeat 1.4s ease-in-out infinite;
+    display: inline-block;
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.25); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.15); }
+    56% { transform: scale(1); }
+  }
+
+  .months-counter {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .months-number {
+    font-size: 120px;
+    color: #e75480;
+    line-height: 1;
+    opacity: 0.15;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-weight: 700;
+    pointer-events: none;
+    top: -10px;
+  }
+
+  .months-label {
+    font-size: 24px;
+    color: #c0306a;
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(135deg, #c0306a, #e75480);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .divider-flower {
+    text-align: center;
+    font-size: 28px;
+    color: #e75480;
+    letter-spacing: 12px;
+    margin: 20px 0;
+    opacity: 0.6;
+  }
+
+  .ldr-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, rgba(231,84,128,0.12), rgba(192,48,106,0.08));
+    border: 1px solid rgba(231,84,128,0.3);
+    border-radius: 20px;
+    padding: 8px 20px;
+    font-size: 15px;
+    color: #c0306a;
+    font-family: Georgia, serif;
+    font-style: italic;
+  }
+
+  .footer {
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  .sign {
+    font-size: 26px;
+    color: #c0306a;
+    margin-bottom: 6px;
+  }
+
+  .sign-small {
+    font-size: 15px;
+    font-family: Georgia, serif;
+    color: #d4608a;
+    font-style: italic;
+  }
+
+  .petals-top {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    font-size: 30px;
+  }
+
+  .petal-anim {
+    display: inline-block;
+    animation: swing 2.5s ease-in-out infinite;
+  }
+  .petal-anim:nth-child(2) { animation-delay: 0.3s; }
+  .petal-anim:nth-child(3) { animation-delay: 0.6s; }
+  .petal-anim:nth-child(4) { animation-delay: 0.9s; }
+  .petal-anim:nth-child(5) { animation-delay: 1.2s; }
+  .petal-anim:nth-child(6) { animation-delay: 1.5s; }
+  .petal-anim:nth-child(7) { animation-delay: 1.8s; }
+
+  @keyframes swing {
+    0%, 100% { transform: rotate(-8deg); }
+    50% { transform: rotate(8deg); }
+  }
+</style>
+</head>
+<body>
+
+<div class="floating-flowers" id="bgFlowers"></div>
+
+<div class="content">
+
+  <div class="petals-top">
+    <span class="petal-anim">🌸</span>
+    <span class="petal-anim">🌺</span>
+    <span class="petal-anim">🌷</span>
+    <span class="petal-anim">🌹</span>
+    <span class="petal-anim">🌷</span>
+    <span class="petal-anim">🌺</span>
+    <span class="petal-anim">🌸</span>
+  </div>
+
+  <div class="badge">3 Month Anniversary</div>
+
+  <div class="title">Happy 3 Months,<br>Yaya 🌹</div>
+  <div class="subtitle">with all my love, Raikun</div>
+
+  <div class="names">
+    <span>Raikun</span>
+    <span class="heart-divider">💗</span>
+    <span>Yaya</span>
+  </div>
+
+  <div class="ldr-badge">
+    🌏 &nbsp;Connected across the miles
+  </div>
+
+  <div style="margin: 36px 0 0;">
+  </div>
+
+  <!-- English card -->
+  <div class="card">
+    <div class="card-lang">English 🌸</div>
+    <p class="message">
+      My dearest <span class="highlight">Yaya</span>,
+    </p>
+    <br>
+    <p class="message">
+      Three months. It doesn't sound like a lot, but with you, every single day has felt like something worth holding onto.
+    </p>
+    <br>
+    <p class="message">
+      These <span class="highlight">3 months have been amazing</span> — truly. Even the hard days, even the distance between us that I wish I could close with just one step. Being in a long-distance relationship isn't always easy, but being with <em>you</em> makes every moment of waiting feel worth it.
+    </p>
+    <br>
+    <p class="message">
+      I know your feelings can feel like a rollercoaster sometimes — up, then down, then spinning sideways. And I want you to know: <span class="highlight">I completely get it.</span> You don't have to be perfectly okay all the time. I'm here through all the highs and every low. That's what I signed up for, and I'd sign up again.
+    </p>
+    <br>
+    <p class="message">
+      The miles between us don't change how I feel. If anything, they remind me just how much I want to be near you.
+    </p>
+    <br>
+    <p class="message">
+      I love you, Yaya. More than words can carry across the distance. 💗
+    </p>
+  </div>
+
+  <div class="divider-flower">🌷 🌸 🌺 🌷 🌸</div>
+
+  <!-- Burmese card -->
+  <div class="card">
+    <div class="card-lang">Burmese / မြန်မာ 🌺</div>
+    <p class="message-burmese">
+      ချစ်တဲ့ <span class="highlight">Yaya</span>၊
+    </p>
+    <br>
+    <p class="message-burmese">
+      လပေါင်း သုံးလ။ ကြာတာ မဟုတ်ဘူးပေမယ့် မင်းနဲ့ ကုန်ဆုံးတဲ့ နေ့တိုင်းဟာ ငါ့အတွက် အဓိပ္ပာယ်ရှိတယ်လို့ ခံစားရတယ်။
+    </p>
+    <br>
+    <p class="message-burmese">
+      ဒီ <span class="highlight">သုံးလဟာ တကယ်ကောင်းမွန်ခဲ့တယ်</span>။ ကျနော်တို့ LDR ဖြစ်တာ တစ်ခါတစ်ရံ ခက်ခဲတာ မှန်တယ်၊ ဒါပေမယ့် မင်းနဲ့ ရှိနေရတာကြောင့် ဒီအကွာအဝေးကို ကျနော် ကျော်လွှားနိုင်တယ်လို့ ခံစားရတယ်။
+    </p>
+    <br>
+    <p class="message-burmese">
+      မင်းရဲ့ ခံစားချက်တွေ တစ်ခါတစ်ရံ roller coaster လိုဖြစ်နေတာ ကျနော် <span class="highlight">နားလည်တယ်</span>။ ဘာမှ မဟောင်တမ်းနဲ့ရှိနေဖို့ မလိုဘူး — ကောင်းနေသေးသည်ဖြစ်စေ မကောင်းနေသေးသည်ဖြစ်စေ ကျနော် ဘေးမှာ ရှိနေမယ်။ အမြဲပဲ။
+    </p>
+    <br>
+    <p class="message-burmese">
+      ကျနော်တို့ကြား အကွာအဝေးက ကျနော်ရဲ့ မင်းအပေါ် ခံစားချက်တွေကို မပြောင်းနိုင်ဘူး။ မင်းကို ချစ်တယ် Yaya — ဒီ LDR ကို ကျော်လွှားပြီး မင်းနဲ့ ရှိနေချင်တယ်။ 💗
+    </p>
+  </div>
+
+  <div class="divider-flower">🌸 🌺 🌷 🌸 🌺</div>
+
+  <div class="footer">
+    <div class="sign">With all my love, 🌹</div>
+    <div class="sign">Raikun</div>
+    <br>
+    <div class="sign-small">forever your person, across every mile 🌍💗</div>
+  </div>
+
+  <div style="margin-top: 40px; font-size: 40px; letter-spacing: 16px;">
+    🌸🌷🌺🌹🌸🌷🌺
+  </div>
+
+</div>
+
+<script>
+const flowerSVGs = [
+  `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+    <g transform="translate(50,50)">
+      ${[0,60,120,180,240,300].map(a => `
+        <ellipse cx="${28*Math.cos(a*Math.PI/180)}" cy="${28*Math.sin(a*Math.PI/180)}" rx="14" ry="20"
+          transform="rotate(${a})"
+          fill="#ffb6c1" opacity="0.9"/>
+      `).join('')}
+      <circle cx="0" cy="0" r="10" fill="#ff9eb5"/>
+    </g>
+  </svg>`,
+  `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+    <g transform="translate(50,50)">
+      ${[0,45,90,135,180,225,270,315].map(a => `
+        <ellipse cx="${24*Math.cos(a*Math.PI/180)}" cy="${24*Math.sin(a*Math.PI/180)}" rx="10" ry="18"
+          transform="rotate(${a})"
+          fill="#ffaec9" opacity="0.85"/>
+      `).join('')}
+      <circle cx="0" cy="0" r="9" fill="#ff80a8"/>
+    </g>
+  </svg>`,
+  `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+    <g transform="translate(50,50)">
+      ${[0,72,144,216,288].map(a => `
+        <ellipse cx="${26*Math.cos(a*Math.PI/180)}" cy="${26*Math.sin(a*Math.PI/180)}" rx="12" ry="22"
+          transform="rotate(${a})"
+          fill="#ffd0e0" opacity="0.9"/>
+      `).join('')}
+      <circle cx="0" cy="0" r="11" fill="#ffb3cb"/>
+    </g>
+  </svg>`,
+  `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+    <g transform="translate(50,50)">
+      <path d="M0-30 C10-20 20-10 0,0 C-20-10 -10-20 0-30" fill="#ffc0d0"/>
+      <path d="M30,0 C20,10 10,20 0,0 C10,-20 20,-10 30,0" fill="#ffaec0"/>
+      <path d="M0,30 C-10,20 -20,10 0,0 C20,10 10,20 0,30" fill="#ffd0dc"/>
+      <path d="M-30,0 C-20,-10 -10,-20 0,0 C-10,20 -20,10 -30,0" fill="#ffbece"/>
+      <circle cx="0" cy="0" r="9" fill="#e75480"/>
+    </g>
+  </svg>`
+];
+
+const container = document.getElementById('bgFlowers');
+const count = 32;
+
+for (let i = 0; i < count; i++) {
+  const div = document.createElement('div');
+  div.className = 'flower';
+  const size = 60 + Math.random() * 120;
+  div.style.width = size + 'px';
+  div.style.height = size + 'px';
+  div.style.left = (Math.random() * 100) + '%';
+  div.style.bottom = '-150px';
+  div.style.animationDuration = (12 + Math.random() * 20) + 's';
+  div.style.animationDelay = (Math.random() * 18) + 's';
+  div.innerHTML = flowerSVGs[Math.floor(Math.random() * flowerSVGs.length)];
+  container.appendChild(div);
+}
+</script>
+</body>
+</html>
